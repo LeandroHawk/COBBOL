@@ -1,0 +1,51 @@
+      ******************************************************************
+      * Author:
+      * Date:
+      * Purpose:
+      * Tectonics: cobc
+      ******************************************************************
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. aula2.
+       AUTHOR. LEANDRO FELIX.
+       DATE-WRITTEN. 08-20-2025.
+       INSTALLATION. IFSP-SANTOS.
+       SECURITY. PROGRAMA EXEMPLO DE CODIGO COBOL CALCULAR A MEDIA A PARTIR DE 4 NOTAS.
+
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-PC-AT-486-DX2-66-MHZ.
+       OBJECT-COMPUTER. IBM-PC-AT-486-DX2-66-MHZ.
+       SPECIAL-NAMES.
+           DECIMAL-POINT IS COMMA.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       77 P1        PIC 9(02)V9 VALUE ZEROS.
+       77 P2        PIC 9(02)V9 VALUE ZEROS.
+       77 P3        PIC 9(02)V9 VALUE ZEROS.
+       77 P4        PIC 9(02)V9 VALUE ZEROS.
+       77 MEDIA     PIC 9(02)V9 VALUE ZEROS.
+       77 MASCARA   PIC Z9,9.
+
+       PROCEDURE DIVISION.
+       INICIO.
+           DISPLAY "Digite a 1 nota: ".
+           ACCEPT P1.
+           DISPLAY "Digite a 2 nota: ".
+           ACCEPT P2.
+           DISPLAY "Digite a 3 nota: ".
+           ACCEPT P3.
+           DISPLAY "Digite a 4 nota: ".
+           ACCEPT P4.
+
+           COMPUTE MEDIA = (P1 + P2 + P3 + P4) / 4.
+           MOVE MEDIA TO MASCARA.
+           DISPLAY "A MÉDIA É: " MASCARA.
+
+           IF MEDIA >= 6
+           DISPLAY "O aluno foi aprovado"
+           ELSE
+           DISPLAY "O aluno esta em recuperacao"
+
+           STOP RUN.
+       END PROGRAM aula2.
